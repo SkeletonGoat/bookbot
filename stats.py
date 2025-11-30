@@ -1,4 +1,4 @@
-from collections import Counter
+
 
 def count_words(book_text):
     words = book_text.split()
@@ -6,6 +6,21 @@ def count_words(book_text):
     return wordlength
 
 def character_count(text):
-    lowercase_text = text.lower()
-    cha_count = Counter(lowercase_text)
-    return cha_count
+    chars = {}
+    for c in text:
+        lowered = c.lower()
+        if lowered in chars:
+            chars[lowered] += 1
+        else:
+            chars[lowered] = 1
+    return chars
+
+def sort_on(d):
+    return d["num"]
+
+def sort_char(char_dict):
+    sorted_list = []
+    for ch in char_dict:
+        sorted_list.append({"char": ch, "num": char_dict[ch]})
+    sorted_list.sort(reverse=True, key=sort_on)
+    return sorted_list
